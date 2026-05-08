@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Vote</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .results {
+      margin-top: 30px;
+      padding: 15px;
+      background: #f2f2f2;
+      border-radius: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Attendance Vote</h1>
+
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <select id="vote">
+    <option value="attendingSurely">Attending surely</option>
+    <option value="attendingBut">Attending but</option>
+    <option value="notSure">Will attend, not sure</option>
+  </select>
+
+  <button onclick="submitVote()">Submit Vote</button>
+
+  <h2>Votes</h2>
+  <ul id="voteList"></ul>
+
+  <div class="results">
+    <h2>Final Totals</h2>
+    <p>Attending surely: <span id="surelyTotal">0</span></p>
+    <p>Attending but: <span id="butTotal">0</span></p>
+    <p>Will attend, not sure: <span id="notSureTotal">0</span></p>
+  </div>
+
+  <script>
+    let surelyTotal = 0;
+    let butTotal = 0;
+    let notSureTotal = 0;
+
+    function submitVote() {
+      const name = document.getElementById("name").value.trim();
+      const vote = document.getElementById("vote").value;
+
+      if (name === "") {
+        alert("Please enter your name.");
+        return;
+      }
+
+      let voteText = "";
+
+      if (vote === "attendingSurely") {
+        surelyTotal++;
+        voteText = "Attending surely";
+      } else if (vote === "attendingBut") {
+        butTotal++;
+        voteText = "Attending but";
+      } else if (vote === "notSure") {
+        notSureTotal++;
+        voteText = "Will attend, not sure";
+      }
+
+      const list = document.getElementById("voteList");
+      const item = document.createElement("li");
+      item.textContent = name + " voted: " + voteText;
+      list.appendChild(item);
+
+      document.getElementById("surelyTotal").textContent = surelyTotal;
+      document.getElementById("butTotal").textContent = butTotal;
+      document.getElementById("notSureTotal").textContent = notSureTotal;
+
+      document.getElementById("name").value = "";
+    }
+  </script>
+
+</body>
+</html>
